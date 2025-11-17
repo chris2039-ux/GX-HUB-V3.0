@@ -9,8 +9,8 @@ local TS = game:GetService("TweenService") -- Added TweenService for potential f
 
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
--- =============== Configuraci�n de Sonido ===============
-local CLICK_SOUND_ID = "rbxassetid://1412830636" -- ID del Sonido de Clic (�Reemplaza con tu ID preferido!)
+-- =============== Configuración de Sonido ===============
+local CLICK_SOUND_ID = "rbxassetid://1412830636" -- ID del Sonido de Clic (¡Reemplaza con tu ID preferido!)
 
 -- ================================== 1. UI SETUP: LOADING & MAIN ==================================
 
@@ -19,7 +19,7 @@ ScreenGui.Name = "GX_HUB_ScreenGui"
 ScreenGui.ResetOnSpawn = false
 ScreenGui.Parent = playerGui
 ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-ScreenGui.IgnoreGuiInset = true -- <--- �Esta es la l�nea clave!
+ScreenGui.IgnoreGuiInset = true -- <--- ¡Esta es la línea clave!
 -- --- V2.0 LOADING FRAME ---
 local LoadingFrame = Instance.new("Frame")
 LoadingFrame.Name = "LoadingFrame"
@@ -76,9 +76,10 @@ local Frame = Instance.new("Frame")
 Frame.Name = "Frame"
 Frame.Parent = ScreenGui
 Frame.AnchorPoint = Vector2.new(0.5, 0.5)
--- Posici�n Y=0.50 (Ajustado al centro vertical)
-Frame.Position = UDim2.new(0.5, 0, 0.50, 0) 
-Frame.Size = UDim2.new(0, 380, 0, 520)
+-- Posición central fija
+Frame.Position = UDim2.new(0.5, 0, 0.50, 0)
+-- **CAMBIOS CLAVE: Ancho 280px, Altura 380px**
+Frame.Size = UDim2.new(0, 280, 0, 380) -- Aún más pequeño y compacto
 Frame.BackgroundColor3 = Color3.fromRGB(20,20,20)
 Frame.BackgroundTransparency = 0.05
 Frame.BorderSizePixel = 0
@@ -89,19 +90,20 @@ local UICorner = Instance.new("UICorner", Frame)
 UICorner.CornerRadius = UDim.new(0, 12)
 
 local Title = Instance.new("TextLabel", Frame)
-Title.Size = UDim2.new(1, -20, 0, 48)
-Title.Position = UDim2.new(0, 10, 0, 10)
+Title.Size = UDim2.new(1, -20, 0, 35) -- Título un poco más pequeño
+Title.Position = UDim2.new(0, 10, 0, 8)
 Title.BackgroundTransparency = 1
 Title.Font = Enum.Font.Arcade
 Title.Text = "GX HUB"
 Title.TextColor3 = Color3.fromRGB(255,255,255)
 Title.TextScaled = true
 
--- Buttons container - Centrado verticalmente
+-- Buttons container 
 local ButtonsFrame = Instance.new("Frame", Frame)
 ButtonsFrame.Name = "ButtonsFrame"
-ButtonsFrame.Size = UDim2.new(1, -20, 0, 400)
-ButtonsFrame.Position = UDim2.new(0, 10, 0, 80)
+-- Altura ajustada para 6 botones con un espaciado muy ajustado
+ButtonsFrame.Size = UDim2.new(1, -20, 0, 270) -- Altura necesaria
+ButtonsFrame.Position = UDim2.new(0, 10, 0, 50) -- Posicionado debajo del título (35px + 15px de margen)
 ButtonsFrame.BackgroundTransparency = 1
 
 -- Helper to make a button (Forced Text Size, TextScaled=false)
@@ -110,16 +112,16 @@ local function makeButton(name, parent, y, text)
 	btn.Name = name
 	btn.Parent = parent
 	btn.AnchorPoint = Vector2.new(0.5,0)
-	btn.Position = UDim2.new(0.5, 0, 0, y)
-	btn.Size = UDim2.new(0.92,0,0,48)
+	-- Posiciones Y fijas y muy ajustadas (45px de separación entre inicios de botón)
+	btn.Position = UDim2.new(0.5, 0, 0, y) 
+	btn.Size = UDim2.new(0.92,0,0,40) -- Altura de botón más pequeña (40px)
 	btn.BackgroundColor3 = Color3.fromRGB(180,40,40)
 	btn.TextColor3 = Color3.fromRGB(0,0,0)
 	btn.Font = Enum.Font.Arcade
 	btn.AutoButtonColor = true
 
-	-- Mantiene: tama�o de texto forzado (V2.2 fix)
-	btn.TextScaled = false 
-	btn.TextSize = 22 
+	btn.TextScaled = false
+	btn.TextSize = 18 -- Texto aún más pequeño
 
 	btn.TextWrapped = true
 	btn.Text = text
@@ -128,46 +130,48 @@ local function makeButton(name, parent, y, text)
 	return btn
 end
 
+-- Botones: Espaciado ajustado (45px entre inicios de botón)
 local flyBtn = makeButton("FlyBtn", ButtonsFrame, 0, "Fly: OFF")
-local invisBtn = makeButton("InvisBtn", ButtonsFrame, 64, "Invisible: OFF")
-local noclipBtn = makeButton("NoclipBtn", ButtonsFrame, 128, "Noclip: OFF")
-local speedBtn = makeButton("SpeedBtn", ButtonsFrame, 192, "Speed: 16")
+local invisBtn = makeButton("InvisBtn", ButtonsFrame, 45, "Invisible: OFF")
+local noclipBtn = makeButton("NoclipBtn", ButtonsFrame, 90, "Noclip: OFF")
+local speedBtn = makeButton("SpeedBtn", ButtonsFrame, 135, "Speed: 16")
 
-local speedUpBtn = makeButton("SpeedUp", ButtonsFrame, 256, "Speed +")
-local speedDownBtn = makeButton("SpeedDown", ButtonsFrame, 320, "Speed -")
+-- Botones adicionales de velocidad
+local speedUpBtn = makeButton("SpeedUp", ButtonsFrame, 180, "Speed +")
+local speedDownBtn = makeButton("SpeedDown", ButtonsFrame, 225, "Speed -") -- Última posición Y: 225
 
+-- Pie de página
 local BottomLabel = Instance.new("TextLabel", Frame)
 BottomLabel.AnchorPoint = Vector2.new(0,0)
-BottomLabel.Position = UDim2.new(0.02,0,0.92,0)
+BottomLabel.Position = UDim2.new(0.02,0,0.91,0) -- Posición ajustada a la nueva altura
 BottomLabel.BackgroundTransparency = 1
 BottomLabel.Size = UDim2.new(0.5,0,0.08,0)
 BottomLabel.Font = Enum.Font.Arcade
 BottomLabel.Text = "GX STUDIOS"
 BottomLabel.TextColor3 = Color3.fromRGB(255,255,255)
-BottomLabel.TextSize = 18
+BottomLabel.TextSize = 14 -- Texto de pie de página más pequeño
 
 local versionLabel = Instance.new("TextLabel", Frame)
 versionLabel.AnchorPoint = Vector2.new(1,0)
-versionLabel.Position = UDim2.new(0.98,0,0.92,0)
+versionLabel.Position = UDim2.new(0.98,0,0.91,0) -- Posición ajustada a la nueva altura
 versionLabel.BackgroundTransparency = 1
 versionLabel.Size = UDim2.new(0.3,0,0.08,0)
 versionLabel.Font = Enum.Font.Arcade
-versionLabel.Text = "V3.0" -- Actualizado
+versionLabel.Text = "V4.8" -- Nueva versión
 versionLabel.TextColor3 = Color3.fromRGB(255,255,255)
-versionLabel.TextSize = 18
+versionLabel.TextSize = 14 -- Texto de pie de página más pequeño
 
--- Bot�n de cierre: 50x50 (como se ajust� en V2.8)
+-- Botón de cierre: 35x35 (aún más pequeño)
 local closeBtn = Instance.new("TextButton", Frame)
 closeBtn.AnchorPoint = Vector2.new(1,0)
-closeBtn.Position = UDim2.new(1, -12, 0, 12)
-closeBtn.Size = UDim2.new(0,50,0,50) 
+closeBtn.Position = UDim2.new(1, -8, 0, 8) -- Más cerca de la esquina
+closeBtn.Size = UDim2.new(0,35,0,35) 
 closeBtn.Text = "X"
 closeBtn.Font = Enum.Font.Arcade
 closeBtn.TextScaled = false
-closeBtn.TextSize = 28 
+closeBtn.TextSize = 22 -- Texto más pequeño
 closeBtn.TextColor3 = Color3.fromRGB(255,80,80)
 closeBtn.BackgroundTransparency = 1
-
 
 
 -- Open floating button (draggable, GX logo - CIRCULAR)
@@ -184,13 +188,13 @@ openBtn.TextColor3 = Color3.fromRGB(255,255,255)
 
 -- INICIO DE CORRECCIONES DEL LOGO
 openBtn.TextScaled = false -- CLAVE: Desactivamos TextScaled para control manual
-openBtn.TextSize = 30 -- Nuevo tama�o forzado y m�s grande
+openBtn.TextSize = 30 -- Nuevo tamaño forzado y más grande
 -- FIN DE CORRECCIONES DEL LOGO
 
 local openCorner = Instance.new("UICorner", openBtn)
-openCorner.CornerRadius = UDim.new(1,0) -- 1 scale corner radius garantiza el c�rculo
+openCorner.CornerRadius = UDim.new(1,0) -- 1 scale corner radius garantiza el círculo
 local openStroke = Instance.new("UIStroke", openBtn)
-openStroke.Thickness = 3 -- AUMENTADO: Hacemos el borde m�s grueso para que sea m�s visible
+openStroke.Thickness = 3 -- AUMENTADO: Hacemos el borde más grueso para que sea más visible
 -- Ensure OpenButton UIStroke exists and will be animated
 local openStroke = Instance.new("UIStroke")
 openStroke.Thickness = 4
